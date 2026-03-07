@@ -1,0 +1,325 @@
+{
+  "tasks": {
+    "create_valid": {
+      "title": "Complete project documentation",
+      "description": "Write comprehensive documentation for the API endpoints",
+      "priority": "High",
+      "status": "Pending",
+      "due_date": "2026-03-15",
+      "category_id": 1
+    },
+    "create_minimal": {
+      "title": "Quick task"
+    },
+    "create_critical": {
+      "title": "Fix production bug",
+      "description": "Critical bug in payment processing module",
+      "priority": "Critical",
+      "status": "In Progress",
+      "due_date": "2026-03-08"
+    },
+    "create_low_priority": {
+      "title": "Refactor utility functions",
+      "description": "Clean up and optimize helper functions",
+      "priority": "Low",
+      "status": "Pending",
+      "due_date": "2026-03-25"
+    },
+    "create_on_hold": {
+      "title": "Implement dark mode",
+      "description": "Add dark mode theme to the UI",
+      "priority": "Medium",
+      "status": "On Hold",
+      "due_date": "2026-03-30"
+    },
+    "create_completed": {
+      "title": "Setup CI/CD pipeline",
+      "description": "Configure automated testing and deployment",
+      "priority": "High",
+      "status": "Completed",
+      "due_date": "2026-03-05"
+    }
+  },
+  "updates": {
+    "change_status_to_completed": {
+      "status": "Completed"
+    },
+    "change_status_to_in_progress": {
+      "status": "In Progress"
+    },
+    "change_priority_to_critical": {
+      "priority": "Critical"
+    },
+    "change_priority_to_low": {
+      "priority": "Low"
+    },
+    "update_due_date": {
+      "due_date": "2026-03-20"
+    },
+    "update_title": {
+      "title": "Updated task title"
+    },
+    "full_update": {
+      "title": "Completely updated task",
+      "description": "New description for the task",
+      "priority": "High",
+      "status": "In Progress",
+      "due_date": "2026-03-18",
+      "category_id": 2
+    },
+    "partial_update_multiple": {
+      "status": "In Progress",
+      "priority": "High"
+    }
+  },
+  "filters": {
+    "by_status_pending": "?status=Pending",
+    "by_status_in_progress": "?status=In Progress",
+    "by_status_completed": "?status=Completed",
+    "by_status_on_hold": "?status=On Hold",
+    "by_priority_low": "?priority=Low",
+    "by_priority_medium": "?priority=Medium",
+    "by_priority_high": "?priority=High",
+    "by_priority_critical": "?priority=Critical",
+    "combined_status_priority": "?status=Pending&priority=High",
+    "with_search": "?search=documentation",
+    "search_with_filters": "?status=In Progress&priority=High&search=bug"
+  },
+  "invalid_requests": {
+    "empty_title": {
+      "title": ""
+    },
+    "missing_title": {
+      "description": "Task without title"
+    },
+    "invalid_priority": {
+      "title": "Test task",
+      "priority": "Urgent"
+    },
+    "invalid_status": {
+      "title": "Test task",
+      "status": "Done"
+    },
+    "invalid_date_format": {
+      "title": "Test task",
+      "due_date": "15-03-2026"
+    },
+    "invalid_category_type": {
+      "title": "Test task",
+      "category_id": "not-a-number"
+    },
+    "title_too_long": {
+      "title": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?"
+    }
+  },
+  "expected_responses": {
+    "success_create": {
+      "id": 1,
+      "title": "Complete project documentation",
+      "description": "Write comprehensive documentation for the API endpoints",
+      "priority": "High",
+      "status": "Pending",
+      "due_date": "2026-03-15T00:00:00.000Z",
+      "category_id": 1,
+      "created_at": "2026-03-07T10:30:00.000Z",
+      "updated_at": "2026-03-07T10:30:00.000Z"
+    },
+    "success_get_all": [
+      {
+        "id": 1,
+        "title": "Complete project documentation",
+        "description": "Write comprehensive documentation for the API endpoints",
+        "priority": "High",
+        "status": "Pending",
+        "due_date": "2026-03-15T00:00:00.000Z",
+        "category_id": 1,
+        "category_name": "Development",
+        "is_overdue": false,
+        "created_at": "2026-03-07T10:30:00.000Z"
+      },
+      {
+        "id": 2,
+        "title": "Review pull requests",
+        "description": "Review and merge pending PRs",
+        "priority": "Medium",
+        "status": "In Progress",
+        "due_date": "2026-03-10T00:00:00.000Z",
+        "category_id": 1,
+        "category_name": "Development",
+        "is_overdue": false,
+        "created_at": "2026-03-06T09:00:00.000Z"
+      }
+    ],
+    "success_get_one": {
+      "id": 1,
+      "title": "Complete project documentation",
+      "description": "Write comprehensive documentation for the API endpoints",
+      "priority": "High",
+      "status": "Pending",
+      "due_date": "2026-03-15T00:00:00.000Z",
+      "category_id": 1,
+      "category_name": "Development",
+      "is_overdue": false,
+      "created_at": "2026-03-07T10:30:00.000Z",
+      "updated_at": "2026-03-07T10:30:00.000Z"
+    },
+    "success_update": {
+      "id": 1,
+      "title": "Complete project documentation",
+      "description": "Write comprehensive documentation for the API endpoints",
+      "priority": "Critical",
+      "status": "In Progress",
+      "due_date": "2026-03-20T00:00:00.000Z",
+      "category_id": 1,
+      "created_at": "2026-03-07T10:30:00.000Z",
+      "updated_at": "2026-03-07T11:45:00.000Z"
+    },
+    "success_delete": {
+      "message": "Task deleted successfully"
+    },
+    "error_400_validation": {
+      "errors": [
+        {
+          "type": "field",
+          "value": "",
+          "msg": "Title is required",
+          "path": "title",
+          "location": "body"
+        }
+      ]
+    },
+    "error_400_invalid_priority": {
+      "errors": [
+        {
+          "type": "field",
+          "value": "Urgent",
+          "msg": "Invalid priority",
+          "path": "priority",
+          "location": "body"
+        }
+      ]
+    },
+    "error_400_invalid_status": {
+      "errors": [
+        {
+          "type": "field",
+          "value": "Done",
+          "msg": "Invalid status",
+          "path": "status",
+          "location": "body"
+        }
+      ]
+    },
+    "error_400_invalid_date": {
+      "errors": [
+        {
+          "type": "field",
+          "value": "15-03-2026",
+          "msg": "Invalid date format",
+          "path": "due_date",
+          "location": "body"
+        }
+      ]
+    },
+    "error_404_not_found": {
+      "error": "Task not found"
+    },
+    "error_500_server": {
+      "error": "Internal server error message"
+    },
+    "empty_array": []
+  },
+  "test_scenarios": [
+    {
+      "name": "Create and retrieve task",
+      "steps": [
+        {
+          "action": "POST",
+          "endpoint": "/api/tasks",
+          "body": "create_valid",
+          "expected_status": 201
+        },
+        {
+          "action": "GET",
+          "endpoint": "/api/tasks/:id",
+          "expected_status": 200
+        }
+      ]
+    },
+    {
+      "name": "Update task status workflow",
+      "steps": [
+        {
+          "action": "PUT",
+          "endpoint": "/api/tasks/:id",
+          "body": "change_status_to_in_progress",
+          "expected_status": 200
+        },
+        {
+          "action": "PUT",
+          "endpoint": "/api/tasks/:id",
+          "body": "change_status_to_completed",
+          "expected_status": 200
+        }
+      ]
+    },
+    {
+      "name": "Filter tasks",
+      "steps": [
+        {
+          "action": "GET",
+          "endpoint": "/api/tasks?status=Pending",
+          "expected_status": 200
+        },
+        {
+          "action": "GET",
+          "endpoint": "/api/tasks?priority=High",
+          "expected_status": 200
+        },
+        {
+          "action": "GET",
+          "endpoint": "/api/tasks?status=Pending&priority=High",
+          "expected_status": 200
+        }
+      ]
+    },
+    {
+      "name": "Validation errors",
+      "steps": [
+        {
+          "action": "POST",
+          "endpoint": "/api/tasks",
+          "body": "empty_title",
+          "expected_status": 400
+        },
+        {
+          "action": "POST",
+          "endpoint": "/api/tasks",
+          "body": "invalid_priority",
+          "expected_status": 400
+        },
+        {
+          "action": "POST",
+          "endpoint": "/api/tasks",
+          "body": "invalid_status",
+          "expected_status": 400
+        }
+      ]
+    },
+    {
+      "name": "Delete task",
+      "steps": [
+        {
+          "action": "DELETE",
+          "endpoint": "/api/tasks/:id",
+          "expected_status": 200
+        },
+        {
+          "action": "GET",
+          "endpoint": "/api/tasks/:id",
+          "expected_status": 404
+        }
+      ]
+    }
+  ]
+}
