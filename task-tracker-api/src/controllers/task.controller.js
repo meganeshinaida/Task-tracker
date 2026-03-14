@@ -8,7 +8,7 @@ const TaskController = {
       return res.status(400).json({ errors: errors.array() });
     }
     try {
-      const task = await TaskModel.create(req.body);
+      const task = await TaskModel.create(req.body, req.user.userId);
       res.status(201).json(task);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -17,7 +17,7 @@ const TaskController = {
 
   async getTasks(req, res) {
     try {
-      const tasks = await TaskModel.findAll(req.query);
+      const tasks = await TaskModel.findAll(req.query, req.user.userId);
       res.json(tasks);
     } catch (error) {
       res.status(500).json({ error: error.message });
@@ -26,7 +26,7 @@ const TaskController = {
 
   async getTaskById(req, res) {
     try {
-      const task = await TaskModel.findById(req.params.id);
+      const task = await TaskModel.findById(req.params.id, req.user.userId);
       if (!task) return res.status(404).json({ error: "Task not found" });
       res.json(task);
     } catch (error) {
@@ -40,7 +40,11 @@ const TaskController = {
       return res.status(400).json({ errors: errors.array() });
     }
     try {
-      const task = await TaskModel.update(req.params.id, req.body);
+      const task = await TaskModel.update(
+        req.params.id,
+        req.body,
+        req.user.userId,
+      );
       if (!task) return res.status(404).json({ error: "Task not found" });
       res.json(task);
     } catch (error) {
@@ -50,7 +54,7 @@ const TaskController = {
 
   async deleteTask(req, res) {
     try {
-      const result = await TaskModel.delete(req.params.id);
+      const result = await TaskModel.delete(req.params.id, req.user.userId);
       if (!result) return res.status(404).json({ error: "Task not found" });
       res.json({ message: "Task deleted successfully" });
     } catch (error) {

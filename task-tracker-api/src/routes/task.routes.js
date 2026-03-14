@@ -1,8 +1,12 @@
 import express from "express";
 import { body } from "express-validator";
 import TaskController from "../controllers/task.controller.js";
+import authMiddleware from "../middleware/auth.middleware.js";
 
 const router = express.Router();
+
+// All task routes require authentication
+router.use(authMiddleware);
 
 const taskValidation = [
   body("title")
